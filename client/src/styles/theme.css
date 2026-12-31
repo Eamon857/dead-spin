@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  --bg-deep: #030c0e;
+  --ink: #fff0d1;
+  --ink-dim: #d0c7ad;
+  --gold: #ffcb69;
+  --gold-deep: #bd7327;
+  --emerald: #53e7b6;
+  --cyan: #60e4ec;
+  --crimson: #ff6656;
+  --uv: #cb9bff;
+  --border: #dbb16d66;
+  --font-ui: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --display: Impact, Haettenschweiler, "Arial Black", "Avenir Next Condensed", var(--font-ui);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--bg-deep);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box }
+html, body, #root { margin: 0; min-height: 100dvh }
+body { overflow-x: hidden; overscroll-behavior-x: none }
+h1, h2, h3, h4, p, ol, ul { margin: 0 }
+ol { padding: 0; list-style: none }
+button, input { padding: 0; border: 0; color: inherit; font: inherit; background: none; min-width: 0 }
+button, [role="button"], summary {
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+}
+button { transition: filter .18s, border-color .18s, color .18s, background .18s }
+button:disabled { cursor: not-allowed }
+:focus-visible { outline: 3px solid #fff5af; outline-offset: 3px }
+button svg { flex-shrink: 0 }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums }
+.casino-shell, .casino-content { position: relative; min-height: 100dvh; isolation: isolate }
+.casino-shell { overflow: clip }
+.casino-shell[data-knock=true] .casino-content { animation: knock .28s both }
+@keyframes knock {
+  10% { transform: translate(-2px, 5px) }
+  30% { transform: translate(2px, -4px) }
+  48% { transform: translate(1px, 3px) }
+  75% { transform: translateY(-1px) }
+}
+
+/* Printed sprites are original, transparent atlases. Allow the scene beneath to receive taps. */
+.sprite {
+  display: block; width: 100%; aspect-ratio: 1; flex-shrink: 0;
+  position: relative; overflow: hidden; pointer-events: none;
+}
+.sprite > img { position: absolute; display: block; width: 300%; height: 200%; max-width: none; user-select: none; -webkit-user-drag: none }
+.lamp-dust, .burst { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+.lamp-dust i {
+  position: absolute; height: 3px; width: 3px; border-radius: 50%; background: #ffe69d;
+  box-shadow: 0 0 7px 2px #ffb747a6; opacity: 0; animation: drift linear infinite;
+}
+.lamp-dust i:nth-child(2n) { height: 2px; width: 2px }
+@keyframes drift {
+  0% { transform: translate(-14px, 58px) }
+  38% { opacity: .75 }
+  50% { transform: translate(12px, -2px) }
+  68% { opacity: .2 }
+  100% { transform: translate(21px, -100px) }
+}
+.burst { overflow: visible }
+.burst i {
+  position: absolute; left: 50%; top: 50%; width: 3px; height: 11px; background: #ffdd73;
+  box-shadow: 0 0 7px #fc4; opacity: 0; animation: eject .56s ease-out;
+}
+@keyframes eject {
+  0% { transform: rotate(var(--angle)) translateY(-9px); opacity: 0 }
+  16% { opacity: 1 }
+  100% { transform: rotate(var(--angle)) translateY(calc(-1 * var(--reach))) scale(.4); opacity: 0 }
+}
+
+/* Brass, lacquer, and enamel buttons share a physical bottom edge. */
+.btn-gold, .btn-emerald, .btn-crimson, .btn-ghost {
+  --edge: #492508; --line: #ffecae;
+  position: relative; display: inline-flex; gap: .36em; justify-content: center; align-items: center;
+  min-height: 48px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 7px;
+  letter-spacing: .035em; font-weight: 900; line-height: 1.3; font-size: 16px;
+  box-shadow: inset 0 0 0 2px #23140d60, inset 0 2px #ffffff78, 0 4px var(--edge), 0 6px 0 #030707, 0 10px 16px #0005;
+  background: linear-gradient(112deg, transparent 32%, #fff3 32.5% 39%, transparent 39.5% 41%, #fff2 41.5% 43%, transparent 43.5%),
+    linear-gradient(#ffe69a, #ffc75c 52%, #efa037); color: #331905;
+}
+.btn-crimson { --line: #ff8873; --edge: #6b1911; color: #fff4d9; background: linear-gradient(#f4452c,#bd1f1d); text-shadow: 0 2px #77140e }
+.btn-emerald { --line: #75dfbc; --edge: #064539; color: #ffefd0; background: linear-gradient(#148976,#07554d); text-shadow: 0 2px #043531 }
+.btn-ghost { --line: #bc9963; --edge: #191410; color: #ffde9b; background: #0a1d1f; box-shadow: inset 0 0 0 2px #0005, 0 3px #050a0a }
+:is(.btn-crimson,.btn-emerald,.btn-gold,.btn-ghost):disabled { filter: saturate(.48) brightness(.74) }
+@media (hover: hover) {
+  button:enabled:hover { filter: brightness(1.17) }
+  .btn-ghost:enabled:hover { border-color: var(--gold); background: #193a36 }
+}
+:is(.btn-crimson,.btn-emerald,.btn-gold,.btn-ghost):active:enabled { top: 3px; box-shadow: inset 0 2px 4px #0008, 0 1px var(--edge) }
+
+.toast-banner, .network-banner {
+  position: fixed; z-index: 200; top: max(18px, env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%); border: 1px solid #f6c570; border-radius: 5px;
+  background: #102629; color: var(--ink); padding: 12px 18px; box-shadow: 0 6px 25px #0009;
+  text-align: center; font-size: 14px; width: max-content; max-width: 92vw; overflow-wrap: anywhere;
+  animation: notify .18s ease-out;
+}
+.toast-banner[data-error=true] { background: #611f21; border-color: #ff8278 }
+.network-banner { top: 42%; color: var(--gold); box-shadow: 0 0 0 200vmax #020709b8 }
+@keyframes notify { from { opacity: 0; transform: translate(-50%, -10px) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-delay: 0ms !important;
+    transition-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important;
+  }
+  .lamp-dust, .burst { display: none }
+}
+
+.drawer-backdrop { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 120; background: #010709ca }
+.rules-drawer {
+  width: min(94%,630px); max-height: min(91dvh,920px); overflow-y: auto; overscroll-behavior: contain;
+  background: #071d1c; border-radius: 10px; border: 2px solid #dcae61; padding: 0 clamp(12px,3vw,26px) 15px;
+  color: #f5ead0; font-size: 14px; line-height: 1.6;
+}
+.rules-drawer h2 { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; padding: 10px 0; color: var(--gold); background: #071d1c; z-index: 1; border-bottom: 1px solid var(--border); font-size: 20px }
+.rules-drawer h2 button { padding: 2px; min-height: 38px; width: 38px; font-size: 21px }
+.rules-drawer h3 { color: #ffda8d; font-size: 16px; font-weight: 900 }
+.rules-drawer > h3, .rules-drawer details { margin-top: 14px }
+.rules-drawer strong { color: #ffbd87 }
+.rules-drawer ul { padding: 0; list-style: none }
+.rule-row, .rules-drawer li { display: flex; align-items: center; gap: 14px; padding-block: 12px; border-bottom: 1px solid #fbc27830 }
+.rules-drawer :is(.rule-row,li) > .sprite { width: 56px }
+.rules-drawer summary { color: #ffda8d; font-weight: 700; padding: 8px 0 }
+.rules-drawer details p { margin: 5px 0 }
+.rule-examples { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; margin: 12px 0 6px }
+.rule-examples > div { text-align: center; background: #071010; border: 1px solid var(--border); border-radius: 6px; padding: 10px 3px; font-size: 12px; color: #f5e2c2 }
+.rule-examples b { color: #ff9276 }
+.rule-examples > div:nth-child(2) b { color: #87f7bc }
+.rule-examples .showdown-cards-list { gap: 3px; --mini: min(11vw,56px); margin-bottom: 6px }
+@media (max-width: 374px) {
+  .rules-drawer { font-size: 13px }
+  .rule-examples > div { font-size: 11px }
+  .rule-row, .rules-drawer li { gap: 10px }
+}

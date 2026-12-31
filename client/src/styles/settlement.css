@@ -1,0 +1,112 @@
+.table-layout[data-recap=true] { --rail: min(26dvh, 260px) }
+.settlement { margin: 0 auto; width: min(94%,890px); overflow-wrap: anywhere; position: relative }
+.gameover-card, .showdown-grid {
+  margin: 12px auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.payout, .podium {
+  display: flex; justify-content: center; align-items: flex-end; position: relative; height: min(18dvh,188px);
+  width: max-content; max-width: 90%; animation: sit .4s ease-out;
+}
+.payout > .sprite-players, .podium > .sprite-players {
+  height: 100%; width: auto; flex: 0 1 auto; min-width: 0; filter: drop-shadow(0 0 12px #e69b3966);
+}
+.payout:has(> .sprite-players:nth-child(4)), .podium:has(> .sprite-players:nth-child(4)) {
+  height: min(17dvh,16vw);
+}
+@media (max-width: 650px) {
+  .payout:has(> .sprite-players:nth-child(3)), .podium:has(> .sprite-players:nth-child(3)) { height: min(15dvh,28vw) }
+  .payout:has(> .sprite-players:nth-child(4)), .podium:has(> .sprite-players:nth-child(4)) { height: min(15dvh,16vw) }
+}
+.payout > .sprite-players + .sprite-players,.podium > .sprite-players + .sprite-players { margin-left: -12px }
+.payout > .sprite-props { position: absolute; bottom: -8%; right: -14px; width: min(57%, 12dvh); animation: slap .4s ease-out }
+.round-receipt {
+  width: min(100%,720px); border: 2px solid #dfb269; background: linear-gradient(135deg,#163f36, #061917 70%);
+  border-radius: 10px; padding: 13px 18px; margin-top: -12px; z-index: 1;
+  box-shadow: inset 0 0 0 3px #081310,0 4px #29140b; font-weight: 700; font-size: 15px;
+}
+.round-receipt header { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px 22px; margin-bottom: 6px }
+.round-receipt header > b { color: var(--gold); font-size: 20px }
+.round-receipt header strong { color: var(--emerald); font-size: 23px; display: inline-block; animation: slap .37s ease-out }
+.round-receipt header strong[data-loss=true], .round-receipt .fine { color: #ffac8e }
+.round-receipt p + p { margin-top: 3px }
+.showdown-grid .action-dock button { max-width: 320px }
+.shot-strip {
+  width: 100%; display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin: 6px 0;
+}
+.shot-strip li {
+  width: min(15.6%,125px); position: relative; padding: 6px 3px 8px; background: #071813f5;
+  border: 1px solid #4f9776; border-radius: 5px; font-size: 13px; line-height: 1.33;
+}
+.shot-strip li .sprite { width: min(80%,68px); margin: 0 auto }
+.shot-strip b { font-size: 12px; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.shot-strip li span { font-weight: 800; color: var(--emerald) }
+.shot-strip li[data-hit=true] { background: #2b1012; border-color: #c35042 }
+.shot-strip li[data-hit=true] span { color: #ff8e79 }
+.shot-strip li[data-self=true] { box-shadow: inset 0 0 0 1px var(--gold); border-color: var(--gold) }
+.shot-strip .shot-index { position: absolute; left: 5px; top: 4px; font: 900 13px var(--display) }
+.round-details { width: min(100%,760px); color: var(--ink); text-align: left; border-radius: 7px; background: #041113eb; border: 1px solid var(--border) }
+.round-details summary { padding: 12px 15px; color: #edded0; text-align: center; font-weight: 800; font-size: 15px }
+.round-history { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px }
+.showdown-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #112d29; padding: 12px; border-left: 3px solid var(--emerald) }
+.showdown-card.lie { border-color: var(--crimson); background: #291817 }
+.showdown-card .showdown-row { display: flex; flex-direction: column; gap: 6px }
+.showdown-card .phase-sub { font-size: 13px; color: var(--ink-dim) }
+.truth .showdown-row strong { color: #90edc8 }
+.lie .showdown-row strong { color: #ff9682 }
+.round-history > .showdown-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; gap: 8px; border-bottom: 1px solid #ffffff1f }
+.round-history > .showdown-row .mono { color: #ffe298; white-space: nowrap }
+.gift, .item-result { display: flex; align-items: center; gap: 5px; color: #f5d093 }
+.gift .sprite, .item-result .sprite { width: 29px }
+.gameover-card { gap: 8px }
+.podium { margin-top: min(6dvh,62px); height: min(22dvh, 246px) }
+.podium::before {
+  content: ""; position: absolute; inset: -35% -40% -12%; z-index: -1;
+  background: repeating-conic-gradient(#ffc65470 0deg 9deg,transparent 9deg 18deg);
+  mask-image: radial-gradient(ellipse,#000 20%, transparent 70%); animation: crown-rays 32s linear infinite;
+}
+@keyframes crown-rays { to { rotate: 360deg } }
+.podium > .sprite-props { position: absolute; width: min(54%, 12dvh); left: 50%; translate: -50% 0; top: -37%; animation: crown .7s ease-out; filter: drop-shadow(0 0 15px #fd9a38a8) }
+@keyframes crown { from { translate: -50% -35px; rotate: -9deg; opacity: 0 } }
+.gameover-card h2 {
+  font-weight: 1000; font-size: clamp(23px, 4dvh,48px); color: #ffe699; letter-spacing: .03em; line-height: 1.2;
+  text-shadow: 0 3px #832817, 0 6px #050b0a, 0 7px 14px #000; transform: skew(-6deg) rotate(-2deg); margin-top: -23px;
+}
+.gameover-card .phase-sub { font-weight: 700; color: #fff0d6; font-size: 15px; text-shadow: 0 2px #071915; margin-block: 4px }
+.gameover-card .action-dock button { flex: 1 0 auto }
+.gameover-card .action-dock .btn-gold { flex: 2 }
+.rank-list { margin: 6px auto; width: min(100%,660px); display: grid; gap: 5px }
+.rank-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #061617ed;
+  border: 1px solid #97856599; padding: 6px 14px; border-radius: 5px; text-align: left;
+}
+.rank-item > .sprite { width: 48px }
+.rank-item.winner { color: #ffe998; border-color: var(--gold); background: linear-gradient(90deg,#66311b,#271211) }
+.rank-copy { flex: 1; display: flex; flex-direction: column; font-size: 15px; line-height: 1.4; gap: 2px }
+.rank-copy span { color: var(--ink-dim); font-size: 13px }
+.rank-item strong { font-size: 19px; color: var(--gold) }
+@media (max-width: 650px) {
+  .showdown-grid { gap: 9px }
+  .payout { height: 15dvh }
+  .round-receipt { padding: 9px; font-size: 13px }
+  .round-receipt header { font-size: 12px; gap: 5px 10px }
+  .round-receipt header > b, .round-receipt header strong { font-size: 16px }
+  .shot-strip { gap: 5px }
+  .shot-strip li { width: calc(33.333% - 4px); display: grid; grid-template-columns: 40% 60%; padding: 5px; align-items: center; font-size: 11px }
+  .shot-strip li .sprite { width: 100%; grid-row: span 2; align-self: end }
+  .shot-strip b { font-size: 11px }
+  .shot-strip .shot-index { font-size: 11px; left: 3px; top: 1px }
+  .round-details summary { font-size: 13px }
+  .round-history { font-size: 12px; padding: 0 6px 8px }
+  .showdown-card { padding: 8px; align-items: center }
+  .showdown-card .phase-sub { font-size: 12px }
+  .showdown-card .showdown-cards-list { --mini: 10.5vw; gap: 3px }
+  .gameover-card h2 { font-size: 23px }
+  .gameover-card .phase-sub { font-size: 13px }
+  .rank-list { gap: 4px }
+  .rank-item { padding: 6px 8px; gap: 7px }
+  .rank-item > .sprite { width: 41px }
+  .rank-item > svg { display: none }
+  .rank-copy { font-size: 13px }
+  .rank-copy span { font-size: 11px }
+  .rank-item strong { font-size: 15px }
+}

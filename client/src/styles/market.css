@@ -1,0 +1,81 @@
+.interlude {
+  width: min(49vw, 790px); margin: auto; padding-block: 18px; text-align: center;
+  display: flex; align-items: center; flex-direction: column; gap: 10px;
+}
+.interlude h2 { color: #ffe399; font-size: clamp(26px,4.4dvh,45px); font-weight: 1000; line-height: 1.08; transform: skew(-8deg); text-shadow: 0 3px #7f1810,0 5px #1d0804 }
+.interlude p { font-weight: bold; font-size: 14px; color: #fff2d0; text-shadow: 0 1px #091c19 }
+.shop-grid { display: flex; gap: 10px; width: 100%; justify-content: center; margin: 10px auto }
+.shop-tile {
+  flex: 1 1 0; position: relative; overflow: hidden; border: 1px solid #ffd479; border-radius: 9px;
+  background: radial-gradient(ellipse at center 10%,#834718,#351d10 70%,#170e08);
+  box-shadow: inset 0 0 0 3px #281604, inset 0 0 0 4px #d0904e, 0 4px 0 #291407, 0 7px 9px #0007;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; color: #ffe5a3;
+  line-height: 1.28; font-size: 14px; animation: display-item .32s ease-out backwards;
+}
+@keyframes display-item { from { opacity: .3; transform: translateY(11px) rotate(-4deg) } }
+.shop-tile:nth-child(2) { animation-delay: .05s }
+.shop-tile:nth-child(3) { animation-delay: .1s }
+.shop-tile b { font-size: 18px; font-weight: 900 }
+.shop-tile > span:not(.shop-art) { margin-bottom: auto; font-weight: 600; color: #fff5de; font-size: 14px }
+.shop-tile strong { font: 900 25px var(--display); letter-spacing: .05em; color: #ffcb4c }
+.shop-art {
+  width: min(94%,16.8dvh); flex-shrink: 0; aspect-ratio: 1; position: relative; display: grid; place-items: center;
+  background: repeating-conic-gradient(transparent 0deg 11deg,#fbbe3529 11.5deg 22deg); border-radius: 50%;
+}
+.shop-art > .sprite { width: 90%; transform: translateZ(0); transition: transform .28s; filter: drop-shadow(0 5px 5px #0f0306a6) }
+.shop-art > svg { position: absolute; bottom: 2%; right: 2%; color: #ffb44a }
+.shop-tile:enabled:hover .sprite { transform: translateY(-4px) rotate(4deg) }
+.market .shop-tile:disabled { filter: saturate(.32) brightness(.81) }
+.market .action-dock button { max-width: 260px }
+.waiting-ghost { display: block; width: min(20dvh,205px); animation: haunt 2.7s ease-in-out infinite alternate }
+.ballot h2 { color: #a4ffed; text-shadow: 0 3px #080821, 0 5px #140834 }
+.ballot .action-dock { align-items: stretch }
+.ballot .shop-tile {
+  color: #a5f6f8; border-color: var(--cyan); background: radial-gradient(ellipse at 50% 15%,#105756,#08232e 60%,#081922);
+  box-shadow: inset 0 0 0 3px #042525,inset 0 0 0 4px #4ebbb6,0 5px #031011; letter-spacing: 0; padding: 15px;
+}
+.ballot .shop-tile[aria-pressed=true] { box-shadow: 0 0 0 4px #ffe390,0 0 30px #eecd6678 }
+.ballot .shop-art { background: repeating-conic-gradient(transparent 0deg 11deg,#35f7df21 11.5deg 22deg) }
+.two-backs { display: flex; align-items: center; justify-content: center; width: 100%; --mini: min(6.8dvh, 58px) }
+.two-backs .ds-card:first-child { transform: rotate(-18deg) }
+.two-backs .ds-card + .ds-card { margin-left: -12%; transform: rotate(10deg) }
+
+@media (max-width: 900px) {
+  .table-layout[data-interlude=true] { --actor: min(26vw, 13dvh); --rail: calc(var(--actor) * .8 + var(--hat)) }
+  .table-layout[data-interlude=true] .opponents-row { padding-bottom: 10px; row-gap: 8px }
+  .table-layout[data-interlude=true] .opp-card { top: 0 }
+  .table-layout[data-interlude=true] .opponents-row[data-count] { justify-content: center; gap: 5px }
+  .table-layout[data-interlude=true] .opponents-row:is([data-count="4"], [data-count="5"]) {
+    display: flex; width: 98%; justify-content: space-evenly; gap: 0;
+  }
+  .table-layout[data-interlude=true] .opponents-row:is([data-count="4"],[data-count="5"]) .opp-card { width: min(18vw, 104px) }
+  .table-layout[data-interlude=true] .opponent-health { display: none }
+  .table-layout[data-interlude=true] .player-type { left: 0; font-size: 9px; top: 1% }
+  .table-layout[data-interlude=true] .opp-name { font-size: 11px }
+  .interlude { width: min(96%,610px); padding-block: 12px; gap: 8px }
+  .interlude p { font-size: 13px }
+  .shop-grid { gap: 6px; margin: 6px auto }
+  .shop-tile { padding: 12px 7px 10px; gap: 6px }
+  .shop-tile b { font-size: 14px }
+  .shop-tile strong { font-size: 22px }
+  .shop-tile > span:not(.shop-art) { font-size: 12px }
+  .shop-art { width: min(98%, 16dvh) }
+  .ballot .action-dock { padding: 0 6px }
+  .ballot .shop-tile { padding: 12px 10px 16px }
+  .ballot .shop-tile b { font-size: 16px }
+  .ballot .shop-tile > span:not(.shop-art) { font-size: 13px }
+  .two-backs { --mini: min(13vw, 64px) }
+}
+
+@media (max-width: 900px) and (max-height: 735px) {
+  .table-layout[data-interlude=true] .opponents-row { padding-bottom: 2px }
+  .interlude { padding: 5px 0; gap: 4px }
+  .interlude h2 { font-size: 23px }
+  .shop-grid { margin: 3px auto }
+  .shop-art { width: min(96%,12dvh) }
+  .shop-tile { gap: 3px; padding: 8px 5px }
+  .shop-tile b { font-size: 13px }
+  .shop-tile strong { font-size: 18px }
+  .ballot .shop-tile { padding-block: 9px }
+  .table-layout[data-interlude=true] .opponents-row:is([data-count="4"],[data-count="5"]) .opp-card { width: var(--actor) }
+}

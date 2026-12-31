@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: dead-spin
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npx --yes pnpm@11.25.0 install --frozen-lockfile --prod=false && npx --yes pnpm@11.25.0 run build
+    startCommand: NODE_ENV=production node dist-server/server/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: HOST
+        value: 0.0.0.0
