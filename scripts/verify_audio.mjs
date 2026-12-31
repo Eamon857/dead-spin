@@ -155,9 +155,13 @@ async function checkShots(page, url) {
     const { frames, effects } = await page.evaluate(() => (
       { frames: audioLog.frames, effects: audioLog.effects }
     ));
+    // The first effect is scheduled after React paints the modal. On a busy
+    // runner that can be several frames after the DOM observer saw the spin.
+    // A verdict ends one scheduling batch, including all its delayed ticks.
     const verdicts = effects.filter((event) => event.name !== 'spin');
     assert.equal(frames.length, 2 * count, JSON.stringify(frames));
     assert.equal(verdicts.length, count, JSON.stringify(effects));
+    let nextEffect = 0;
     for (const [index, shot] of game.showdown.pulls.entries()) {
       const [spin, stamp] = frames.slice(index * 2, index * 2 + 2);
       const result = shot.vestBlocked ? 'VEST' : shot.fired ? 'BANG' : 'CLICK';
@@ -167,11 +171,19 @@ async function checkShots(page, url) {
       assert.ok(Math.abs(error) < 1, 'firing pin did not line up with the server chamber');
       if (shot.vestSaved && !shot.vestBlocked) assert.match(stamp.text, /马甲已消耗/);
       assert.ok(Math.abs(spin.duration - verdictMs) < 1);
-      assert.ok(Math.abs(stamp.time - verdicts[index].time) < 120);
-      const ticks = effects.filter((e) => e.name === 'spin' && Math.abs(e.time - spin.time) < 150);
-      assert.ok(ticks.length > 0 && ticks.length <= 10, 'unexpected spin audio count');
-      assert.ok(ticks.every((tick) => tick.due <= stamp.time + 20), 'late ratchet tick');
+      const verdictAt = effects.indexOf(verdicts[index], nextEffect);
+      const ticks = effects.slice(nextEffect, verdictAt);
+      const detail = JSON.stringify({
+        engine: page.context().browser().browserType().name(), count, shot: index + 1,
+        spin, stamp, ticks, verdict: verdicts[index],
+      });
+      assert.ok(Math.abs(stamp.time - verdicts[index].time) < 120, 'verdict out of sync: ' + detail);
+      assert.ok(ticks.length > 0 && ticks.length <= 10, 'unexpected spin audio count: ' + detail);
+      assert.ok(ticks.every((tick) => tick.name === 'spin' && tick.due <= stamp.time + 20),
+        'late ratchet tick: ' + detail);
+      nextEffect = verdictAt + 1;
     }
+    assert.equal(nextEffect, effects.length, 'unexpected audio after last verdict: ' + JSON.stringify(effects.slice(nextEffect)));
     if (count === 9) {
       // Re-enter on shot four. Simulate a mobile tab suspension over shot
       // five, then deliberately skip and deliver another fresh snapshot.

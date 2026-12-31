@@ -6,7 +6,7 @@ permissions:
 jobs:
   release-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       PW_CHANNEL: chromium
     steps:
@@ -21,9 +21,9 @@ jobs:
       - run: pnpm sim:balance
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm test:audio
       - run: pnpm test:e2e
       - run: pnpm test:stage
-      - run: pnpm test:audio
       - uses: actions/upload-artifact@v4
         if: always()
         with:
