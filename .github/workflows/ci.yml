@@ -7,6 +7,10 @@ jobs:
   release-check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [game, audio]
     env:
       PW_CHANNEL: chromium
     steps:
@@ -16,16 +20,18 @@ jobs:
           node-version: '22.18.0'
       - run: npm install -g pnpm@11.25.0
       - run: pnpm install --frozen-lockfile --prod=false
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm sim:balance
+      - if: matrix.suite == 'game'
+        run: pnpm typecheck && pnpm test && pnpm sim:balance
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium webkit
-      - run: pnpm test:audio
-      - run: pnpm test:e2e
-      - run: pnpm test:stage
+      - if: matrix.suite == 'audio'
+        run: pnpm test:audio
+      - if: matrix.suite == 'game'
+        run: pnpm test:e2e
+      - if: matrix.suite == 'game'
+        run: pnpm test:stage
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.suite == 'game'
         with:
           name: browser-results
           path: |

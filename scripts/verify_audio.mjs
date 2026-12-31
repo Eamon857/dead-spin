@@ -68,6 +68,8 @@ function observeAudio() {
 
 async function checkPlayback(page, url) {
   await page.goto(url);
+  // The tutorial action stays disabled until the real room socket opens.
+  await page.locator('.casino-shell[data-status="connected"]').waitFor({ timeout: 45_000 });
   const tap = (name) => page.getByRole('button', { name }).tap();
   await tap('60 秒上手教程');
   await page.waitForFunction(() => {
@@ -214,18 +216,28 @@ async function verify(kind, device, url) {
   const browser = await kind.launch(kind === chromium ? { channel: process.env.PW_CHANNEL || 'chrome' } : {});
   try {
     const errors = [];
-    const tasks = [checkPlayback, checkShots].map(async (check) => {
+    const run = async (check) => {
       const page = await browser.newPage({
         ...devices[device], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1,
       });
       page.on('pageerror', (e) => errors.push(e.message));
-      page.setDefaultTimeout(10_000);
+      page.setDefaultTimeout(30_000);
       await page.addInitScript(isolateAudioOutput);
       await page.addInitScript(observeAudio);
-      await check(page, url);
-      console.log(kind.name(), browser.version(), check.name, 'passed');
-    });
-    await Promise.all(tasks);
+      console.log(kind.name(), browser.version(), check.name, 'started');
+      try {
+        await check(page, url);
+        console.log(kind.name(), browser.version(), check.name, 'passed');
+      } finally {
+        await page.close();
+      }
+    };
+    // On a software-rendered Linux runner, four simultaneous animation loops
+    // contend for CPU with the very timers being measured. Test one at a time.
+    if (process.env.CI) {
+      await run(checkShots);
+      await run(checkPlayback);
+    } else await Promise.all([run(checkPlayback), run(checkShots)]);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
@@ -235,7 +247,10 @@ async function verify(kind, device, url) {
 const server = await startServer(0, '127.0.0.1');
 try {
   const url = 'http://127.0.0.1:' + server.port;
-  await Promise.all([verify(chromium, 'Pixel 7', url), verify(webkit, 'iPhone 13', url)]);
+  if (process.env.CI) {
+    await verify(webkit, 'iPhone 13', url);
+    await verify(chromium, 'Pixel 7', url);
+  } else await Promise.all([verify(chromium, 'Pixel 7', url), verify(webkit, 'iPhone 13', url)]);
 } finally {
   await server.close();
 }
